@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amina 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  background:black;
+  overflow:hidden;
+  color:white;
+  font-family:'Dancing Script', cursive;
+}
+
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url('img1.jpg') center/cover no-repeat;
+  animation:slide 18s infinite;
+  z-index:0;
+}
+
+@keyframes slide{
+  0%{background-image:url('img1.jpg')}
+  33%{background-image:url('img2.jpg')}
+  66%{background-image:url('img3.jpg')}
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:2;
+}
+
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:2.5em;
+  animation:fade 3s ease;
+  text-shadow:2px 2px 8px rgba(255,0,100,0.6);
+  letter-spacing:1px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1}
+}
+
+/* Buttons stacked vertically */
+.buttons{
+  margin-top:30px;
+  position:relative;
+  height:140px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1em;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+  animation:glowPulse 2s infinite;
+}
+
+#no{
+  background:#333;
+  color:white;
+  font-size:0.55em; /* smaller text */
+  position: relative; /* allow transform */
+}
+
+/* Make only the word NO much bigger */
+#no span{
+  font-size:2em; /* bigger than YES button */
+  font-weight:bold;
+}
+
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 10px #ff4d6d;}
+  50%{box-shadow:0 0 25px #ff6f88;}
+}
+
+.footer{
+  position:absolute;
+  bottom:20px;
+  opacity:.8;
+  font-size:.95em;
+}
+
+/* Floating hearts & sparkles */
+.floating{
+  position:fixed;
+  top:-50px;
+  font-size:22px;
+  animation:floatDown linear infinite;
+  opacity:0.8;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes floatDown{
+  0%{transform:translateY(0) scale(1); opacity:0;}
+  10%{opacity:0.8;}
+  100%{transform:translateY(110vh) scale(1.3); opacity:0;}
+}
+
+/* Confetti */
+.confetti-piece{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:red;
+  z-index:3;
+  opacity:0.9;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="overlay">
+<h1>
+TO HAFSAT 💖<br>
+"Hey love, hope you're having an amazing day! 🌹 Just wanted to say I've been thinking about you nonstop 😊. Speaking of which... would you be my Valentine? 💖"
+</h1>
+
+<div class="buttons">
+  <button id="yes">YES 💕🫶</button>
+  <button id="no"><span>NO</span>(YOU CAN'T CLICK NO, IT'S UNCLICKABLE, TRY CLICKING IT YOU'LL SEE, YOUR ONLY OPTION IS TO CLICK YES☺️😌)</button>
+</div>
+
+<div class="footer">No, seems a bit shy 🙈🙊
+</div>
+</div>
+
+<script>
+// Floating hearts & sparkles
+function createFloating(type){
+  const elem=document.createElement('div');
+  elem.className='floating';
+  elem.innerText=type==='heart'?'❤️':'✨';
+  elem.style.left=Math.random()*100+'vw';
+  elem.style.fontSize=(16+Math.random()*30)+'px';
+  elem.style.animationDuration=(6+Math.random()*6)+'s';
+  document.body.appendChild(elem);
+  setTimeout(()=>elem.remove(),12000);
+}
+setInterval(()=>{createFloating('heart');createFloating('sparkle');},250);
+
+// NO button alternating up/down movement toward footer on attempted click/touch
+const noBtn = document.getElementById("no");
+let movingDown = true; // alternates each attempt
+const distance = 100; // how far it goes toward footer
+const duration = 10; // very fast
+
+noBtn.addEventListener("click", e => {
+  e.preventDefault();
+  noBtn.style.transition = `transform ${duration}ms ease`;
+  if (movingDown) {
+    noBtn.style.transform = `translateY(${distance}px)`; 
+  } else {
+    noBtn.style.transform = `translateY(0px)`; 
+  }
+  movingDown = !movingDown;
+});
+
+noBtn.addEventListener("touchstart", e => {
+  e.preventDefault();
+  noBtn.style.transition = `transform ${duration}ms ease`;
+  if (movingDown) {
+    noBtn.style.transform = `translateY(${distance}px)`; 
+  } else {
+    noBtn.style.transform = `translateY(0px)`; 
+  }
+  movingDown = !movingDown;
+});
+
+// YES click
+document.getElementById("yes").onclick=()=>{
+  triggerConfetti();
+  setTimeout(()=>{
+    document.body.innerHTML=`
+    <div style="
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:black;
+      color:white;
+      font-size:2em;
+      text-align:center;
+      font-family:'Dancing Script',cursive;
+    ">
+    💖 She said YES 💖<br>
+    I’m really happy you said yes. Thank you for choosing me—I’m excited to celebrate Valentine’s Day with you and make it special together ❤️, It's okay that we're far, my heart still feels close to you. Distance can't stop how happy you just made me. Thank you for saying yes and choosing us. We'll celebrate in our own way with calls, smiles, and love. I promise to make you feel special even from afar.
+
+    </div>`;
+  },2000);
+};
+
+// Confetti
+function triggerConfetti(){
+  for(let i=0;i<150;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-10px';
+    c.style.width=(5+Math.random()*10)+'px';
+    c.style.height=(5+Math.random()*10)+'px';
+    document.body.appendChild(c);
+    const t=2000+Math.random()*2000;
+    c.animate(
+      [{transform:'translateY(0) rotate(0deg)'},{transform:`translateY(110vh) rotate(${Math.random()*720}deg)`}],
+      {duration:t,easing:'linear'}
+    );
+    setTimeout(()=>c.remove(),t);
+  }
+}
+</script>
+
+</body>
+</html>
